@@ -21,3 +21,4 @@ frontend/dist/
 .vscode/
 *.swp
 *.tsbuildinfo
+docs/images/raw/
