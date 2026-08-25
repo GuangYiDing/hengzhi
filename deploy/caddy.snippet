@@ -1,0 +1,20 @@
+# 衡知。加到 /etc/caddy/Caddyfile 后：caddy reload --config /etc/caddy/Caddyfile
+# DNS：Cloudflare A 记录 hengzhi.anthropic.mom → 服务器 IP，DNS only。
+
+hengzhi.anthropic.mom {
+    encode gzip zstd
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+    reverse_proxy 127.0.0.1:8000 {
+        header_up Host {host}
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+        flush_interval -1
+    }
+}

@@ -1,0 +1,20 @@
+[Unit]
+Description=Hengzhi AI futures desk
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hengzhi
+Group=hengzhi
+WorkingDirectory=/opt/hengzhi
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/opt/hengzhi/.env
+ExecStart=/opt/hengzhi/.venv/bin/python -m app
+Restart=always
+RestartSec=8
+# 不要加 --reload。改文件会杀掉决策循环。
+# 上线必须在 .env 里设 DESK_PASSWORD。对外走 Caddy，不要把 8000 端口暴露到公网。
+
+[Install]
+WantedBy=default.target
